@@ -11,31 +11,20 @@
             box-sizing: border-box;
         }
 
-        html {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
         }
 
         body {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+            position: relative;
         }
 
         .image-container {
-            flex: 1;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .image-link {
-            display: block;
             width: 100%;
             height: 100%;
-            overflow: hidden;
+            position: relative;
         }
 
         picture {
@@ -51,37 +40,52 @@
             display: block;
         }
 
-        .footer {
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: flex-start;
             align-items: center;
-            padding: 16px 20px;
-            background: rgba(0, 0, 0, 0.85);
-            color: white;
-            font-family: monospace;
-            font-size: 14px;
-            flex-shrink: 0;
-            height: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-            z-index: 10;
+            padding: 20px;
+            pointer-events: none;
         }
 
         .clock {
-            min-width: 100px;
+            font-family: monospace;
+            font-size: 14px;
+            color: white;
             font-weight: bold;
             letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
 
-        .instagram-link {
-            cursor: pointer;
+        .kenickie-link {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
             text-decoration: none;
-            color: #fff;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            pointer-events: auto;
             transition: opacity 0.2s;
+            cursor: pointer;
         }
 
-        .instagram-link:hover {
+        .kenickie-link:hover {
             opacity: 0.8;
+        }
+
+        .kenickie-link:visited {
+            color: white;
         }
     </style>
 </head>
@@ -91,26 +95,19 @@
             <source media="(max-width: 640px)" srcset="assets/KENICKIE copy.jpg">
             <img src="assets/KENICKIE.jpg" alt="KENICKIE New York, New York ©1999">
         </picture>
-    </div>
-
-    <div class="footer">
-        <div class="clock" id="clock"></div>
-        <a href="https://www.instagram.com/kenickienewyork/" target="_blank" rel="noopener noreferrer" class="instagram-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 6px; vertical-align: middle;">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <circle cx="17.5" cy="6.5" r="1.5"></circle>
-            </svg>
-            @kenickienewyork
-        </a>
+        <div class="overlay">
+            <div class="clock" id="clock"></div>
+        </div>
+        <a href="https://www.instagram.com/kenickienewyork/" target="_blank" rel="noopener noreferrer" class="kenickie-link">KENICKIE<br>NEW YORK</a>
     </div>
 
     <script>
         function updateClock() {
             const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const nycTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+            const hours = String(nycTime.getHours()).padStart(2, '0');
+            const minutes = String(nycTime.getMinutes()).padStart(2, '0');
+            const seconds = String(nycTime.getSeconds()).padStart(2, '0');
             document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
         }
 
